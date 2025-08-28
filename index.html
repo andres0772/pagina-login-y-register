@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de autenticación seguro y moderno">
+    <title>Login y Registro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2 class="logo">Logo</h2>
+        <nav class="navegacion">
+            <a href="#">Inicio</a>
+            <a href="#">Acerca de</a>
+            <a href="#">Servicios</a>
+            <a href="#">Contacto</a>
+            <button class="btnLogin-popup" aria-label="Iniciar sesión">Iniciar</button>
+        </nav>
+    </header>
+
+    <!-- Overlay para los modales -->
+    <div class="modal-overlay" id="modalOverlay">
+        <!-- Contenedor para asegurar centrado perfecto -->
+        <div class="modal-container">
+            <!-- Login Form -->
+            <div class="modal" id="loginModal">
+                <h3>Iniciar sesión</h3>
+                <div class="modal-content">
+                    <form id="loginForm">
+                        <div class="input-wrapper">
+                            <label class="input-label" for="loginEmail">Correo electrónico *</label>
+                            <input type="email" id="loginEmail" name="email" autocomplete="username" class="form-control" placeholder="tu@correo.com" required>
+                            <div class="error-message" id="loginEmailError" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="input-wrapper">
+                            <label class="input-label" for="loginPassword">Contraseña *</label>
+                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" class="form-control" placeholder="••••••••" required>
+                            <div class="error-message" id="loginPasswordError" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-element">
+                            <div class="checkbox">
+                                <input type="checkbox" id="keepLoggedIn" checked>
+                                <label for="keepLoggedIn">Mantener sesión iniciada</label>
+                            </div>
+                            <a href="#">¿Has olvidado tu contraseña?</a>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn">Iniciar sesión</button>
+                        </div>
+                        
+                        <div class="text-center modal-footer">
+                            <p>No tienes una cuenta? <a href="#" onclick="showRegister()">Regístrate</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div class="modal" id="registerModal">
+                <h3>Regístrate</h3>
+                <div class="modal-content">
+                    <form id="registerForm">
+                        <div class="input-wrapper">
+                            <label class="input-label" for="registerName">Nombre completo *</label>
+                            <input type="text" id="registerName" name="name" autocomplete="name" class="form-control" placeholder="Juan Pérez" required>
+                            <div class="error-message" id="registerNameError" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="input-wrapper">
+                            <label class="input-label" for="registerEmail">Correo electrónico *</label>
+                            <input type="email" id="registerEmail" name="email" autocomplete="email" class="form-control" placeholder="tu@correo.com" required>
+                            <div class="error-message" id="registerEmailError" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="input-wrapper">
+                            <label class="input-label" for="registerPassword">Contraseña *</label>
+                            <input type="password" id="registerPassword" name="password" autocomplete="new-password" class="form-control" placeholder="••••••••" required>
+                            <div class="error-message" id="registerPasswordError" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="input-wrapper">
+                            <label class="input-label" for="confirmPassword">Confirmar contraseña *</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="••••••••" required>
+                            <div class="error-message" id="confirmPasswordError" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-element">
+                            <div class="checkbox">
+                                <input type="checkbox" id="terms" required>
+                                <label for="terms">Acepto los <a href="#" target="_blank">términos y condiciones</a></label>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn">Regístrate</button>
+                        </div>
+                        
+                        <div class="text-center modal-footer">
+                            <p>¿Ya tienes una cuenta? <a href="#" onclick="showLogin()">Iniciar sesión</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

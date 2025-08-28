@@ -1,0 +1,481 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Variables CSS */
+:root {
+    --primary-color: #346ab8;
+    --primary-dark: #295595;
+    --primary-light: #4a86e8;
+    --background-overlay: rgba(0, 0, 0, 0.7);
+    --modal-bg: rgba(255, 255, 255, 0.1);
+    --modal-border: rgba(255, 255, 255, 0.18);
+    --text-color: #fff;
+    --error-color: #ff4444;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --transition: all 0.3s ease;
+    --navbar-height: 80px; /* Altura del navbar, ajusta según tu diseño */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: url('background.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Overlay para los modales */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-overlay);
+    display: flex;
+    justify-content: center;
+    /* Ajuste para dejar espacio al navbar fijo */
+    padding-top: calc(var(--navbar-height) + 20px);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Contenedor para asegurar centrado perfecto */
+.modal-container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header y navegación */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    transition: var(--transition);
+    height: var(--navbar-height); /* Definimos la altura explícita */
+}
+
+.logo {
+    font-size: 2em;
+    color: var(--text-color);
+    user-select: none;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+}
+
+.navegacion a {
+    position: relative;
+    font-size: 1.1em;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+}
+
+.navegacion a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: var(--text-color);
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 0.5s;
+}
+
+.navegacion a:hover::after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+.navegacion .btnLogin-popup {
+    width: 130px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid var(--text-color);
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: var(--text-color);
+    font-weight: 500;
+    margin-left: 40px;
+    transition: var(--transition);
+}
+
+.navegacion .btnLogin-popup:hover {
+    background: var(--text-color);
+    color: #162938;
+}
+
+/* -------- Modal Forms ------- */
+.modal {
+    background-color: var(--modal-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid var(--modal-border);
+    width: 100%;
+    max-width: 450px;
+    /* Posicionamiento para que ambos modales compartan exactamente la misma posición */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal.active {
+    transform: translateY(0);
+    opacity: 1;
+    z-index: 101; /* Asegurar que el modal activo esté siempre al frente */
+}
+
+.modal h3 {
+    font-size: 1.75rem;
+    color: var(--text-color);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* ===== Contenido del modal con scroll controlado ===== */
+.modal-content {
+    flex: 1;
+    min-height: 0; /* Para permitir el scroll en Firefox */
+    overflow-y: auto;
+    padding-bottom: 10px;
+}
+
+/* -------- Form Elements ------- */
+.input-wrapper {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.input-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 12px 15px;
+    color: var(--text-color);
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.form-control:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 2px rgba(52, 106, 184, 0.3);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-control.error {
+    border-color: var(--error-color);
+    background-color: rgba(255, 112, 112, 0.1);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    display: none;
+    font-weight: 500;
+}
+
+.form-control.error + .error-message {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox input {
+    margin-right: 0.5rem;
+}
+
+.checkbox label {
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.form-element a {
+    color: var(--text-color);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.form-element a:hover {
+    text-decoration: underline;
+    color: var(--primary-light);
+}
+
+.text-center {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.text-center p {
+    color: var(--text-color);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.text-center a {
+    color: var(--text-color);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.text-center a:hover {
+    text-decoration: underline;
+    color: var(--primary-light);
+}
+
+/* ===== Footer del modal (siempre visible) ===== */
+.modal-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* ============== Submit button ============== */
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px 0 rgba(52, 106, 184, 0.3);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 rgba(52, 106, 184, 0.4);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    background-color: #a0a0a0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 3px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    top: calc(50% - 12px);
+    right: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============== Responsive Design ============== */
+@media (max-width: 1024px) {
+    :root {
+        --navbar-height: 70px;
+    }
+    
+    header {
+        padding: 15px 50px;
+    }
+    
+    .logo {
+        font-size: 1.8em;
+    }
+    
+    .navegacion a {
+        margin-left: 25px;
+        font-size: 1em;
+    }
+    
+    .navegacion .btnLogin-popup {
+        width: 110px;
+        height: 45px;
+        font-size: 1em;
+        margin-left: 25px;
+    }
+    
+    .modal {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --navbar-height: 60px;
+    }
+    
+    header {
+        padding: 15px 30px;
+    }
+    
+    .logo {
+        font-size: 1.7em;
+    }
+    
+    .navegacion a {
+        margin-left: 15px;
+        font-size: 0.95em;
+    }
+    
+    .navegacion .btnLogin-popup {
+        width: 100px;
+        height: 40px;
+        font-size: 0.9em;
+        margin-left: 15px;
+    }
+    
+    .modal {
+        padding: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --navbar-height: 55px;
+    }
+    
+    header {
+        padding: 15px 20px;
+    }
+    
+    .logo {
+        font-size: 1.5em;
+    }
+    
+    .navegacion a {
+        margin-left: 10px;
+        font-size: 0.9em;
+    }
+    
+    .navegacion .btnLogin-popup {
+        width: 90px;
+        height: 35px;
+        font-size: 0.85em;
+        margin-left: 10px;
+    }
+    
+    .modal {
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin: 0 15px;
+    }
+    
+    .form-element {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+    }
+    
+    .text-center {
+        margin: 1.2rem 0;
+    }
+}
+
+/* ===== Ajustes específicos para pantallas grandes ===== */
+@media (min-height: 800px) {
+    .modal-overlay {
+        padding-top: calc(var(--navbar-height) + 40px);
+    }
+    
+    .modal {
+        max-height: 90vh;
+    }
+}
